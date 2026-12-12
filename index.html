@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Number System Converter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="badge">Logic Design · Project</div>
+      <h1>Number System Converter</h1>
+      <p>Convert between decimal, binary, octal, hexadecimal, Gray code, and BCD in one simple place.</p>
+    </header>
+
+    <main>
+      <section class="card converter" aria-labelledby="converter-title">
+        <div class="card-head">
+          <h2 id="converter-title">Convert</h2>
+          <span class="hint" id="modeHint">Decimal (10) → Binary (2)</span>
+        </div>
+
+        <div class="field">
+          <label for="numberInput">Your number</label>
+          <input id="numberInput" type="text" placeholder="e.g. 255" autocomplete="off" spellcheck="false">
+          <p class="helper" id="inputHelper">Digits 0–9</p>
+        </div>
+
+        <div class="controls">
+          <div class="field">
+            <label for="sourceSelect">From</label>
+            <select id="sourceSelect">
+              <option value="" selected disabled>Select source</option>
+              <option value="1">Decimal (10)</option>
+              <option value="2">Binary (2)</option>
+              <option value="3">Octal (8)</option>
+              <option value="4">Hexadecimal (16)</option>
+              <option value="5">Gray Code</option>
+              <option value="6">BCD</option>
+            </select>
+          </div>
+
+          <button id="swapBtn" class="swap" type="button" title="Swap From and To" aria-label="Swap From and To">⇄</button>
+
+          <div class="field">
+            <label for="targetSelect">To</label>
+            <select id="targetSelect">
+              <option value="" selected disabled>Select target</option>
+              <option value="1">Decimal (10)</option>
+              <option value="2">Binary (2)</option>
+              <option value="3">Octal (8)</option>
+              <option value="4">Hexadecimal (16)</option>
+              <option value="5">Gray Code</option>
+              <option value="6">BCD</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="convertBtn" class="primary" type="button">Convert</button>
+          <button id="clearBtn" class="secondary" type="button">Clear</button>
+        </div>
+
+        <p id="error" class="error" role="alert" hidden></p>
+      </section>
+
+      <section id="resultCard" class="card result-card" aria-live="polite">
+        <div class="result-head">
+          <div>
+            <h2 id="resultTitle">Result</h2>
+            <p id="resultMeta" class="muted">Enter a number and press Convert.</p>
+          </div>
+          <button id="copyBtn" class="copy" type="button" disabled>Copy</button>
+        </div>
+        <div id="resultValue" class="result-value">—</div>
+        <div id="allFormats" class="formats"></div>
+      </section>
+
+      <section class="card examples" aria-labelledby="examples-title">
+        <h2 id="examples-title">Try an example</h2>
+        <div id="exampleChips" class="chips"></div>
+      </section>
+    </main>
+
+    <footer>Same conversions as your C++ project · simple web UI</footer>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
